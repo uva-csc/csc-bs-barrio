@@ -701,6 +701,8 @@ body.node--type-event {
   padding: 0;
   max-width: 300px;
   height: 100%;
+  max-height: 450px;
+
 
   &.node--sticky {
     background: transparent !important;
@@ -764,6 +766,10 @@ body.node--type-event {
 
       &.starts-on {
         display: none;
+      }
+
+      p:last-of-type {
+        margin-bottom: 0;
       }
     }
 /*
@@ -1028,7 +1034,7 @@ body.node--type-class {
     .block-field-blocknodepeoplefield-url,
     .block-field-blocknodepeoplefield-start-year,
     .block-field-blocknodepeoplefield-end-year,
-    .block-field-blocknodepeoplefield-date-residency,
+    .block-field-blocknodepeoplefield-date-residency
     {
       color: white !important;
       a {
