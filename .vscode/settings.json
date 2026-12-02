@@ -7,7 +7,8 @@
     }
   ],
   "liveSassCompile.settings.generateMap": true,
+  "liveSassCompile.settings.watchOnLaunch": true,
   "liveSassCompile.settings.includeItems": [
-    "/scss/styles.scss"
+    "/scss/style.scss"
   ]
 }

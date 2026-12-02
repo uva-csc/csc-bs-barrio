@@ -16786,24 +16786,19 @@ div.geolocation-map-wrapper {
   text-align: left;
 }
 
-.csc-slideshow img {
-  /* max-width: 100vw !important;*/
-}
-
-.view-display-id-symposium_block {
+.csc-slideshow.in-page {
   width: -moz-fit-content;
   width: fit-content;
-  margin: 1rem 0;
 }
-.view-display-id-symposium_block .views_slideshow_main .views_slideshow_cycle_teaser_section {
+.csc-slideshow.in-page .views_slideshow_main .views_slideshow_cycle_teaser_section {
   width: 800px;
   height: 460px;
   filter: none !important;
 }
-.view-display-id-symposium_block .views_slideshow_main .views_slideshow_cycle_teaser_section img {
+.csc-slideshow.in-page .views_slideshow_main .views_slideshow_cycle_teaser_section img {
   filter: none !important;
 }
-.view-display-id-symposium_block .views_slideshow_main .views_slideshow_cycle_teaser_section .views-field-title {
+.csc-slideshow.in-page .views_slideshow_main .views_slideshow_cycle_teaser_section .views-field-title {
   font-family: franklin-gothic-urw, sans-serif;
   font-weight: normal;
   font-style: italic;
@@ -16811,20 +16806,20 @@ div.geolocation-map-wrapper {
   text-align: center;
   margin-top: 0.5rem;
 }
-.view-display-id-symposium_block .views_slideshow_controls_text_previous {
+.csc-slideshow.in-page .views_slideshow_controls_text_previous {
   position: absolute;
   transform: translateY(200px);
   z-index: 200;
 }
-.view-display-id-symposium_block .views_slideshow_controls_text_previous:hover {
+.csc-slideshow.in-page .views_slideshow_controls_text_previous:hover {
   cursor: pointer;
 }
-.view-display-id-symposium_block .views_slideshow_controls_text_next {
+.csc-slideshow.in-page .views_slideshow_controls_text_next {
   position: absolute;
   transform: translate(760px, 200px);
   z-index: 200;
 }
-.view-display-id-symposium_block .views_slideshow_controls_text_next:hover {
+.csc-slideshow.in-page .views_slideshow_controls_text_next:hover {
   cursor: pointer;
 }
 
