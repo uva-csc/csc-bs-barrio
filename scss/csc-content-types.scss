@@ -730,6 +730,7 @@ body.node--type-event {
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
+    min-height: 0; // let it shrink within the card's max-height (see .custom-date)
 
     & > * {
       max-width: 300px!important;
@@ -755,8 +756,28 @@ body.node--type-event {
       margin: 0;
     }
 
+    // Custom date HTML can wrap a long version in .page-only (full event page sidebar)
+    // and a short one in .views-only (teasers). Hide .page-only in every event teaser,
+    // not only those rendered inside a View (see csc-views.scss .view .page-only).
+    .page-only {
+      display: none !important;
+    }
+
     .field--type-smartdate {
       color: $body-color !important;
+    }
+
+    // Safety net: a long custom date (no .views-only version) shrinks to the space
+    // left in the 450px card instead of overflowing it. js/custom.js adds .is-clipped
+    // when the text is actually cut off, which fades out the last line.
+    .custom-date {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow: hidden;
+
+      &.is-clipped {
+        mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
+      }
     }
 
     .field--name-field-date {

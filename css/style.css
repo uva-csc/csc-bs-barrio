@@ -13825,6 +13825,7 @@ body.node--type-event article.node--view-mode-full .short-title .layout__region.
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
+  min-height: 0;
 }
 .node--type-event.node--view-mode-teaser .event-content > * {
   max-width: 300px !important;
@@ -13845,8 +13846,20 @@ body.node--type-event article.node--view-mode-full .short-title .layout__region.
 .node--type-event.node--view-mode-teaser .event-content .views-only {
   margin: 0;
 }
+.node--type-event.node--view-mode-teaser .event-content .page-only {
+  display: none !important;
+}
 .node--type-event.node--view-mode-teaser .event-content .field--type-smartdate {
   color: #212529 !important;
+}
+.node--type-event.node--view-mode-teaser .event-content .custom-date {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.node--type-event.node--view-mode-teaser .event-content .custom-date.is-clipped {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
 }
 .node--type-event.node--view-mode-teaser .event-content .field--name-field-date {
   color: #212529;
