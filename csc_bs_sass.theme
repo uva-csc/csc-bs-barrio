@@ -308,6 +308,31 @@ function csc_bs_sass_preprocess_field(&$variables) {
     $variables['video_embed_url'] = _csc_bs_sass_youtube_embed_url($oembed_url);
     $variables['video_title'] = $node->get('field_title')->value ?: $node->label();
   }
+
+  // Event full page: show the image media's Caption field, in italics, under the image.
+  // Only when the media is rendered in the large event-page view mode, so teasers/listings are unaffected.
+  if ($fld_name == 'field_image' && $ctype == 'event' && !empty($variables['items'])) {
+    foreach ($variables['items'] as $delta => $item) {
+      $media = $item['content']['#media'] ?? NULL;
+      if (($item['content']['#view_mode'] ?? '') != 'large_landscape_800x432'
+        || !$media || !$media->hasField('field_caption') || $media->get('field_caption')->isEmpty()) {
+        continue;
+      }
+      $caption = $media->get('field_caption')->first();
+      $variables['items'][$delta]['content'] = [
+        'image' => $item['content'],
+        'caption' => [
+          '#type' => 'container',
+          '#attributes' => ['class' => ['event-image-caption', 'fst-italic', 'text-end', 'mt-2']],
+          'text' => [
+            '#type' => 'processed_text',
+            '#text' => $caption->value,
+            '#format' => $caption->format,
+          ],
+        ],
+      ];
+    }
+  }
 }
 
 /**

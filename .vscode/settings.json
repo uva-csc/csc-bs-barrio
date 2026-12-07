@@ -1,0 +1,14 @@
+{
+    "liveSassCompile.settings.formats": [
+    {
+      "format": "expanded",
+      "extensionName": ".css",
+      "savePath": "/css"
+    }
+  ],
+  "liveSassCompile.settings.generateMap": true,
+  "liveSassCompile.settings.watchOnLaunch": true,
+  "liveSassCompile.settings.includeItems": [
+    "/scss/style.scss"
+  ]
+}

@@ -14,14 +14,13 @@ body {
     color: #222222;
 }
 
-
 /* COLORS
 --------------------------------------------------*/
 
 a {
     color: $accent-shade;
 }
-
+ 
 .bg-inverse {
     background: $primary-shade !important;
 }
@@ -51,7 +50,7 @@ a {
 .card-group .field--type-image {
     margin: 0
 }
-
+ 
 .slick {
     width: 100%;
 }
