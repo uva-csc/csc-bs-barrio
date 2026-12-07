@@ -956,6 +956,10 @@ body.node--type-class {
     .field--name-field-date {
       font-weight: bold;
       margin: 0 -1rem 1rem;
+
+      .date-range {
+        margin-top: 1rem;
+      }
     }
 
     article.node--type-location {

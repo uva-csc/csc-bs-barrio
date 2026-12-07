@@ -14014,6 +14014,9 @@ body.node--type-class .layout__region.layout__region--second .wrapper .field--na
   font-weight: bold;
   margin: 0 -1rem 1rem;
 }
+body.node--type-class .layout__region.layout__region--second .wrapper .field--name-field-date .date-range {
+  margin-top: 1rem;
+}
 body.node--type-class .layout__region.layout__region--second .wrapper article.node--type-location .country {
   display: none;
 }
