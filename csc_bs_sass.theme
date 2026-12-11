@@ -251,6 +251,7 @@ function csc_bs_sass_preprocess_field(&$variables) {
         $variables['csc_full'] = $dt['full'];
       }
       // csc_log('variables: ' . implode(', ', array_keys($variables)));
+      _csc_bs_sass_event_range_to_series_end($variables, $node);
     // end of Event dates
     } elseif ($ctype == 'class') {
       // kint("It's a class!");
@@ -762,4 +763,71 @@ function midToUrl($mid, $style=false) {
   }
 
   return false;
+}
+
+/**
+ * End an event's "first to last" date range at the series' scheduled end.
+ *
+ * Smart Date removes cancelled classes from field_date, so when the last class
+ * of a recurring series is cancelled the range (field--node--field-date--event
+ * .html.twig) would end at the class before it. For rules with an end (UNTIL
+ * or COUNT), show the last scheduled class instead; the cancelled date itself
+ * is listed by the "Except for" block (CscCanceledDatesBlock).
+ */
+function _csc_bs_sass_event_range_to_series_end(array &$variables, $node) {
+  if (($variables['element']['#formatter'] ?? '') !== 'smartdate_default'
+    || count($variables['items']) < 2) {
+    return;
+  }
+  $values = $node->get('field_date')->getValue();
+  $last_shown = max(array_column($values, 'value'));
+  $rule_ids = array_filter(array_unique(array_column($values, 'rrule')));
+  if (!$rule_ids) {
+    return;
+  }
+  $series_last = NULL;
+  foreach (SmartDateRule::loadMultiple($rule_ids) as $rule) {
+    if ($rule->get('limit')->isEmpty()) {
+      continue;
+    }
+    foreach (($rule->makeRuleInstances() ?: []) as $occurrence) {
+      if ($series_last === NULL || $occurrence->getStart() > $series_last->getStart()) {
+        $series_last = $occurrence;
+      }
+    }
+  }
+  if (!$series_last || $series_last->getStart()->getTimestamp() <= $last_shown) {
+    return;
+  }
+  // Render the scheduled last class with the same formatter as the range.
+  $last = end($values);
+  $temp = clone $node->get('field_date');
+  $temp->setValue([[
+    'value' => $series_last->getStart()->getTimestamp(),
+    'end_value' => $series_last->getEnd() ? $series_last->getEnd()->getTimestamp() : $series_last->getStart()->getTimestamp(),
+    'duration' => $last['duration'] ?? 0,
+    'timezone' => $last['timezone'] ?? '',
+  ]]);
+  // Call the formatter directly: FieldItemList::view() re-reads the field
+  // from the node, which would render the first class instead.
+  $formatter = \Drupal::service('plugin.manager.field.formatter')->getInstance([
+    'field_definition' => $node->getFieldDefinition('field_date'),
+    'view_mode' => '_custom',
+    'configuration' => [
+      'type' => 'smartdate_default',
+      'label' => 'hidden',
+      'settings' => [
+        'format' => 'date_only',
+        'add_classes' => TRUE,
+        'time_wrapper' => TRUE,
+      ],
+    ],
+  ]);
+  $build = $formatter ? $formatter->viewElements($temp, $node->language()->getId()) : [];
+  if (isset($build[0])) {
+    $last_key = array_key_last($variables['items']);
+    $variables['items'][$last_key]['content'] = $build[0];
+    // The range now depends on the rule, so refresh it when the rule changes.
+    $variables['#cache']['tags'][] = 'smart_date_rule_list';
+  }
 }
