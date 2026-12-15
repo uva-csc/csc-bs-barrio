@@ -468,6 +468,25 @@ function csc_bs_sass_preprocess_views_view_field(&$variables) {
  */
 function csc_bs_sass_preprocess_calendar_view_day(array &$variables) {
   $rows = $variables['rows'] ?? [];
+  // Flag closure notices so they can be highlighted: an event gets
+  // "event-closed" on its calendar row if its title contains "Contemplative
+  // Commons Closed" (any case) or its Message field contains an element with
+  // the "closed" class.
+  foreach ($rows as &$row) {
+    $node = $row['content']['#row']->_entity ?? NULL;
+    if (!$node) {
+      continue;
+    }
+    $closed = stripos($node->label() ?? '', 'contemplative commons closed') !== FALSE;
+    if (!$closed && $node->hasField('field_message') && !$node->get('field_message')->isEmpty()) {
+      $closed = (bool) preg_match('/class="[^"]*\bclosed\b/', $node->get('field_message')->value);
+    }
+    if ($closed) {
+      $row['attributes']->addClass('event-closed');
+    }
+  }
+  unset($row);
+  $variables['rows'] = $rows;
   if (count($rows) < 2) {
     return;
   }

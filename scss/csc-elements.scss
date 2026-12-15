@@ -278,7 +278,7 @@ div.csc-give-link a {
 // Removed telephone numbers:a[href^=tel], and email links:a[href^=mailto] from below
 a.plain,
 a[class^=social-media-link],
-.csc-btn a,
+.csc-btn a
 {
   color: unset!important;
   border-bottom: none!important;
@@ -598,10 +598,6 @@ div.csc-give-link {
 // End of  CSC Buttons
 
 /** Page Title Styles **/
-// Title in layout builder
-.block-layout-builder .field--name-title {
-
-}
 
 /** Icons **/
 .csc-pointer {

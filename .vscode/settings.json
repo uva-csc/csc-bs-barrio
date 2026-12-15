@@ -1,5 +1,5 @@
 {
-    "liveSassCompile.settings.formats": [
+  "liveSassCompile.settings.formats": [
     {
       "format": "expanded",
       "extensionName": ".css",
@@ -10,5 +10,12 @@
   "liveSassCompile.settings.watchOnLaunch": true,
   "liveSassCompile.settings.includeItems": [
     "/scss/style.scss"
+  ],
+  "liveSassCompile.settings.partialsList": [
+    "/**/_*.s[ac]ss",
+    "/scss/csc-*.scss",
+    "/scss/import.scss",
+    "/scss/variables.scss",
+    "/scss/typography.scss"
   ]
 }
