@@ -451,4 +451,26 @@
     }
   } // End of Calendar
 
+  // Event teasers: fade out a custom date that is cut off by the card's max-height.
+  // The CSS (.custom-date in csc-content-types.scss) does the clipping; this only
+  // adds .is-clipped when the text really overflows, so short dates are never faded.
+  function cscMarkClippedDates() {
+    document.querySelectorAll('.node--view-mode-teaser .custom-date').forEach((el) => {
+      el.classList.toggle('is-clipped', el.scrollHeight > el.clientHeight + 1);
+    });
+  }
+  Drupal.behaviors.csc_bs_sass_teaser_date_clip = {
+    attach: function (context) {
+      cscMarkClippedDates();
+      once('csc-teaser-date-clip', 'body', context).forEach(() => {
+        let timer;
+        window.addEventListener('load', cscMarkClippedDates);
+        window.addEventListener('resize', () => {
+          clearTimeout(timer);
+          timer = setTimeout(cscMarkClippedDates, 150);
+        });
+      });
+    }
+  };
+
 })(jQuery, Drupal);

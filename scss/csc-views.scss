@@ -694,6 +694,12 @@ div.view-empty {
 
   } // end of calendar-view-table
 
+  // Closure notices (row class added in csc_bs_sass_preprocess_calendar_view_day()
+  // when the event's Message field contains class="closed")
+  .calendar-view-day__row.event-closed {
+    border: 2px solid $danger;
+  }
+
   // Calendar view day
   &.day {
       display: grid;
